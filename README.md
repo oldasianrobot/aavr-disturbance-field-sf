@@ -2,6 +2,16 @@
 
 An interactive, fluid-dynamics visualization of anti-Asian violence in San Francisco. This project maps real incident data onto the city quadrants, visualizing the systemic impact of violence as overlapping disturbance ripples in a social fabric.
 
+## Project Description
+Disturbance Fields: San Francisco 2019–2022 is an interactive data visualization that recontextualizes anti-Asian violence and racism as a fluid disturbance in the social fabric. Using real incident data from the California Department of Justice, the project maps hate crimes onto a geometric grid of San Francisco. Each incident triggers a ripple of disturbance that propagates across the city, visualizing the immediate and lingering stress of violence. When waves from multiple incidents overlap, they create areas of "Compounding Interference," illustrating how systemic violence isn't isolated but builds collective trauma. The dashboard integrates neighborhood demographics and incident analytics to provide a "mission-control" view of the city's status. It specifically highlights "Negative Space Zones"—wealthy or over-policed areas with low incident reports—to question the correlation between visibility and safety. This work serves as both a data audit and a visual metaphor for the systemic impact of hate on community wellbeing.
+
+## Why use a Voronoi Diagram?
+The Voronoi diagram was chosen for its ability to partition space based on proximity, mirroring how neighborhood influence and "spheres of concern" actually function. Unlike rigid, rectangular grids, Voronoi cells adapt to the density of points within the city, creating an organic, cellular structure that feels biological and interconnected. This "social cell" approach facilitates:
+
+Proximity-Based Influence: It automatically generates boundaries that represent the natural area of influence for specific neighborhood centers, acknowledging that social impact doesn't stop at arbitrary street lines.
+Compounding Interference: It provides a structured yet fluid canvas where disturbance waves can "collide" and intersect naturally across neighbor boundaries.
+Visualization of Systemic Stress: The irregular, interlocking borders suggest a fragile, interconnected web. This visual metaphor reinforces the project's core theme: a disturbance in one cell inevitably vibrates into its neighbors, impacting the entire social fabric.
+
 ## Methodology
 
 ### The Field of Disturbance
