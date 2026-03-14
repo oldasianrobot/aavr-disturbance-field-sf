@@ -49,21 +49,36 @@ export default function Legend() {
 
             {/* Negative Space note */}
             <div style={{
-                marginTop: '12px',
-                paddingTop: '10px',
-                borderTop: '1px solid rgba(100,80,140,0.15)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '10px',
+                marginTop: '0px',
+                marginBottom: '10px',
             }}>
-                <div style={{ fontSize: '13px', color: 'rgba(80,80,80,1)', letterSpacing: '0.06em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ display: 'inline-block', width: '10px', height: '10px', background: '#000', border: '1px solid rgba(80,80,80,0.6)', flexShrink: 0 }} />
-                    NEGATIVE SPACE ZONES
-                </div>
-                <div style={{ fontSize: '12px', color: 'rgba(192,184,168,0.35)', letterSpacing: '0.03em', lineHeight: 1.7 }}>
-                    Marina · Pacific Heights<br />
-                    Presidio Heights · Cow Hollow<br />
-                    <span style={{ color: 'rgba(192,184,168,0.22)' }}>
-                        Wealthy / over-policed areas where<br />
-                        incidents go unreported or unfiled.
-                    </span>
+                <span style={{ 
+                    display: 'inline-block', 
+                    width: '10px', 
+                    height: '10px', 
+                    background: '#000', 
+                    border: '1px solid rgba(192,184,168,0.5)', 
+                    flexShrink: 0,
+                    marginTop: '2px'
+                }} />
+                <div>
+                    <div style={{ 
+                        fontSize: '13px', 
+                        color: '#c0b8a8', 
+                        letterSpacing: '0.06em', 
+                        marginBottom: '4px', 
+                        fontWeight: '700'
+                    }}>
+                        NEGATIVE SPACE ZONES
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'rgba(192,184,168,0.55)', letterSpacing: '0.03em', lineHeight: 1.7 }}>
+                        <div style={{ color: 'rgba(192,184,168,0.45)', marginBottom: '2px' }}>No reported incidents.</div>
+                        Marina · Pacific Heights<br />
+                        Presidio Heights · Cow Hollow
+                    </div>
                 </div>
             </div>
 
@@ -73,7 +88,7 @@ export default function Legend() {
                 paddingTop: '10px',
                 borderTop: '1px solid rgba(100,80,140,0.15)',
                 fontSize: '12px',
-                color: 'rgba(192,184,168,0.3)',
+                color: 'rgba(192,184,168,0.5)',
                 lineHeight: 1.7,
                 letterSpacing: '0.04em',
             }}>

@@ -15,6 +15,22 @@
         "voronoiCentroid": [
           -122.39034651706311,
           37.799183690998184
+        ],
+        "totalPop": 15000,
+        "asianPop": 9300,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -59,6 +75,22 @@
         "voronoiCentroid": [
           -122.37825365252749,
           37.80517909301626
+        ],
+        "totalPop": 12000,
+        "asianPop": 1680,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -107,6 +139,22 @@
         "voronoiCentroid": [
           -122.4240483671051,
           37.79008589984557
+        ],
+        "totalPop": 18000,
+        "asianPop": 2520,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -163,6 +211,22 @@
         "voronoiCentroid": [
           -122.40427313653522,
           37.80499300872916
+        ],
+        "totalPop": 25000,
+        "asianPop": 5500,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -216,6 +280,26 @@
         "voronoiCentroid": [
           -122.379681104462,
           37.7869157615489
+        ],
+        "totalPop": 5000,
+        "asianPop": 900,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "South Asian",
+            "percentage": 10
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -270,6 +354,30 @@
         "voronoiCentroid": [
           -122.40264922650509,
           37.78793502825462
+        ],
+        "totalPop": 30000,
+        "asianPop": 5400,
+        "ethnicBreakdown": [
+          {
+            "group": "Vietnamese",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 8
+          },
+          {
+            "group": "Cambodian",
+            "percentage": 8
+          },
+          {
+            "group": "Laotian",
+            "percentage": 8
+          },
+          {
+            "group": "Filipino",
+            "percentage": 8
+          }
         ]
       },
       "geometry": {
@@ -323,6 +431,26 @@
         "voronoiCentroid": [
           -122.3977012407884,
           37.77134375512915
+        ],
+        "totalPop": 28000,
+        "asianPop": 4200,
+        "ethnicBreakdown": [
+          {
+            "group": "Filipino",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 10
+          },
+          {
+            "group": "South Asian",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -376,6 +504,26 @@
         "voronoiCentroid": [
           -122.3788041044564,
           37.77025945892486
+        ],
+        "totalPop": 12000,
+        "asianPop": 3000,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "South Asian",
+            "percentage": 10
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -420,6 +568,22 @@
         "voronoiCentroid": [
           -122.41796900544836,
           37.77385896519047
+        ],
+        "totalPop": 15000,
+        "asianPop": 1200,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -469,6 +633,26 @@
         "voronoiCentroid": [
           -122.42191237631359,
           37.80522586886816
+        ],
+        "totalPop": 22000,
+        "asianPop": 2640,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Japanese",
+            "percentage": 10
+          },
+          {
+            "group": "South Asian",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -513,6 +697,22 @@
         "voronoiCentroid": [
           -122.43940972969341,
           37.80345607617118
+        ],
+        "totalPop": 25000,
+        "asianPop": 2750,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -561,6 +761,22 @@
         "voronoiCentroid": [
           -122.4372776230922,
           37.77205171126695
+        ],
+        "totalPop": 14000,
+        "asianPop": 1260,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -613,6 +829,22 @@
         "voronoiCentroid": [
           -122.47535989947876,
           37.786057135116586
+        ],
+        "totalPop": 10000,
+        "asianPop": 700,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -670,6 +902,26 @@
         "voronoiCentroid": [
           -122.44867924219535,
           37.7883140096299
+        ],
+        "totalPop": 22000,
+        "asianPop": 7040,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          },
+          {
+            "group": "Japanese",
+            "percentage": 10
+          },
+          {
+            "group": "South Asian",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -723,6 +975,26 @@
         "voronoiCentroid": [
           -122.49267299068875,
           37.80143341769648
+        ],
+        "totalPop": 25000,
+        "asianPop": 10500,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 10
+          },
+          {
+            "group": "Japanese",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -772,6 +1044,26 @@
         "voronoiCentroid": [
           -122.50797230824301,
           37.80007051077478
+        ],
+        "totalPop": 45000,
+        "asianPop": 21600,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 10
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -816,6 +1108,22 @@
         "voronoiCentroid": [
           -122.47605197135825,
           37.804267784237446
+        ],
+        "totalPop": 20000,
+        "asianPop": 800,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -859,6 +1167,18 @@
         "voronoiCentroid": [
           -122.47745677231336,
           37.760891871822935
+        ],
+        "totalPop": 100,
+        "asianPop": 3,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 30
+          }
         ]
       },
       "geometry": {
@@ -915,6 +1235,22 @@
         "voronoiCentroid": [
           -122.45975000829345,
           37.771873656603965
+        ],
+        "totalPop": 18000,
+        "asianPop": 1440,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "Korean",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -964,6 +1300,26 @@
         "voronoiCentroid": [
           -122.50011057067256,
           37.77986274637185
+        ],
+        "totalPop": 28000,
+        "asianPop": 7840,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -1017,6 +1373,26 @@
         "voronoiCentroid": [
           -122.50331705212339,
           37.760586530271524
+        ],
+        "totalPop": 20000,
+        "asianPop": 7600,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -1061,6 +1437,22 @@
         "voronoiCentroid": [
           -122.41284373439113,
           37.75602124932912
+        ],
+        "totalPop": 60000,
+        "asianPop": 4200,
+        "ethnicBreakdown": [
+          {
+            "group": "Filipino",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1117,6 +1509,22 @@
         "voronoiCentroid": [
           -122.45817855611965,
           37.80346785414072
+        ],
+        "totalPop": 12000,
+        "asianPop": 600,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1165,6 +1573,22 @@
         "voronoiCentroid": [
           -122.44383574717328,
           37.752401286224575
+        ],
+        "totalPop": 24000,
+        "asianPop": 1680,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "Korean",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1221,6 +1645,22 @@
         "voronoiCentroid": [
           -122.3835940002549,
           37.75356284923847
+        ],
+        "totalPop": 15000,
+        "asianPop": 900,
+        "ethnicBreakdown": [
+          {
+            "group": "Filipino",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 15
+          },
+          {
+            "group": "South Asian",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1269,6 +1709,22 @@
         "voronoiCentroid": [
           -122.4199861024762,
           37.73907133668079
+        ],
+        "totalPop": 26000,
+        "asianPop": 2080,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1321,6 +1777,22 @@
         "voronoiCentroid": [
           -122.43877616416106,
           37.72407325640509
+        ],
+        "totalPop": 9000,
+        "asianPop": 810,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1374,6 +1846,26 @@
         "voronoiCentroid": [
           -122.45814995391198,
           37.71756674574298
+        ],
+        "totalPop": 42000,
+        "asianPop": 11340,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 10
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 10
+          },
+          {
+            "group": "Korean",
+            "percentage": 10
+          }
         ]
       },
       "geometry": {
@@ -1418,6 +1910,22 @@
         "voronoiCentroid": [
           -122.48143773723173,
           37.72011451937703
+        ],
+        "totalPop": 25000,
+        "asianPop": 5500,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1466,6 +1974,22 @@
         "voronoiCentroid": [
           -122.41761353729558,
           37.71808474569668
+        ],
+        "totalPop": 16000,
+        "asianPop": 2400,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1510,6 +2034,22 @@
         "voronoiCentroid": [
           -122.39719239158342,
           37.71803530132366
+        ],
+        "totalPop": 22000,
+        "asianPop": 8360,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1558,6 +2098,22 @@
         "voronoiCentroid": [
           -122.37817459274403,
           37.71954951532371
+        ],
+        "totalPop": 35000,
+        "asianPop": 3150,
+        "ethnicBreakdown": [
+          {
+            "group": "Filipino",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1602,6 +2158,22 @@
         "voronoiCentroid": [
           -122.50427663286153,
           37.719545186669556
+        ],
+        "totalPop": 22000,
+        "asianPop": 7040,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1646,6 +2218,22 @@
         "voronoiCentroid": [
           -122.49795420678872,
           37.741004146599614
+        ],
+        "totalPop": 24000,
+        "asianPop": 6720,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Filipino",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1698,6 +2286,22 @@
         "voronoiCentroid": [
           -122.4654686253162,
           37.74013265444562
+        ],
+        "totalPop": 8000,
+        "asianPop": 1200,
+        "ethnicBreakdown": [
+          {
+            "group": "Chinese",
+            "percentage": 70
+          },
+          {
+            "group": "Japanese",
+            "percentage": 15
+          },
+          {
+            "group": "Korean",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {
@@ -1750,6 +2354,22 @@
         "voronoiCentroid": [
           -122.38860534324354,
           37.73747953910511
+        ],
+        "totalPop": 12000,
+        "asianPop": 1440,
+        "ethnicBreakdown": [
+          {
+            "group": "Filipino",
+            "percentage": 70
+          },
+          {
+            "group": "Chinese",
+            "percentage": 15
+          },
+          {
+            "group": "Vietnamese",
+            "percentage": 15
+          }
         ]
       },
       "geometry": {

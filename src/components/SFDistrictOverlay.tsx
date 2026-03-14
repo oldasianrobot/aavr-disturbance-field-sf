@@ -44,21 +44,30 @@ function convexHull(pts: [number, number][]): [number, number][] {
 }
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-interface Neighborhood {
+export interface EthnicRatio {
+    group: string;
+    percentage: number;
+}
+
+export interface Neighborhood {
     name: string;
     polygon: [number, number][];
     centroid: [number, number];
     voronoiCentroid?: [number, number];
     silenced: boolean;
     asianPct: number;
-    ethnicities: string[];
+    totalPop: number;
+    asianPop: number;
+    ethnicBreakdown: EthnicRatio[];
 }
 
 interface GeoFeature {
     properties: {
         name: string;
         asianPct?: number;
-        ethnicities?: string[];
+        totalPop?: number;
+        asianPop?: number;
+        ethnicBreakdown?: EthnicRatio[];
         silenced?: boolean;
         voronoiCentroid?: [number, number];
     };
@@ -66,7 +75,17 @@ interface GeoFeature {
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export default function SFDistrictOverlay({ showDistricts = true }: { showDistricts?: boolean }) {
+export default function SFDistrictOverlay({ 
+    showDistricts = true,
+    onHover,
+    onClick,
+    selectedDistrictName
+}: { 
+    showDistricts?: boolean,
+    onHover?: (n: Neighborhood | null) => void,
+    onClick?: (n: Neighborhood | null) => void,
+    selectedDistrictName?: string | null
+}) {
     const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
     const [hovered, setHovered] = useState<string | null>(null);
 
@@ -82,7 +101,9 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
                         centroid: computeCentroid(coords),
                         silenced: f.properties.silenced ?? false,
                         asianPct: f.properties.asianPct ?? 0,
-                        ethnicities: f.properties.ethnicities ?? [],
+                        totalPop: f.properties.totalPop ?? 0,
+                        asianPop: f.properties.asianPop ?? 0,
+                        ethnicBreakdown: f.properties.ethnicBreakdown ?? [],
                         voronoiCentroid: f.properties.voronoiCentroid,
                     };
                 });
@@ -113,7 +134,7 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
                 position: 'absolute',
                 top: 0, left: 0,
                 width: '100%', height: '100%',
-                pointerEvents: 'none',
+                pointerEvents: 'auto',
                 overflow: 'visible',
                 zIndex: 10,
             }}
@@ -143,14 +164,17 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
                 const displayCentroid = n.voronoiCentroid || n.centroid;
                 const [cx, cy] = lngLatToXY(displayCentroid[0], displayCentroid[1]);
                 const isHovered = hovered === n.name;
+                const isSelected = selectedDistrictName === n.name;
                 const isSilenced = n.silenced;
 
-                const strokeW = isHovered ? 0.38 : isSilenced ? 0.28 : 0.20;
-                const strokeColor = isSilenced
-                    ? 'rgba(30,30,30,0.9)'
-                    : isHovered
-                        ? 'rgba(220,200,255,1.0)'
-                        : 'rgba(160,130,210,0.55)';
+                const strokeW = isSelected ? 0.6 : isHovered ? 0.38 : isSilenced ? 0.28 : 0.20;
+                const strokeColor = isSelected
+                    ? 'rgba(255,255,255,1.0)'
+                    : isSilenced
+                        ? 'rgba(30,30,30,0.9)'
+                        : isHovered
+                            ? 'rgba(220,200,255,1.0)'
+                            : 'rgba(160,130,210,0.55)';
 
                 const fillColor = isSilenced
                     ? 'rgba(0,0,0,0.92)'          // solid black — negative space
@@ -174,9 +198,23 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
                             fill={fillColor}
                             stroke={strokeColor}
                             strokeWidth={strokeW.toString()}
-                            style={{ pointerEvents: 'all', cursor: 'default' }}
-                            onMouseEnter={() => setHovered(n.name)}
-                            onMouseLeave={() => setHovered(null)}
+                            style={{ 
+                                pointerEvents: 'all', 
+                                cursor: 'pointer',
+                                transition: 'stroke-width 0.2s, stroke 0.2s'
+                            }}
+                            onMouseEnter={() => {
+                                setHovered(n.name);
+                                if (onHover) onHover(n);
+                            }}
+                            onMouseLeave={() => {
+                                setHovered(null);
+                                if (onHover) onHover(null);
+                            }}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (onClick) onClick(isSelected ? null : n);
+                            }}
                         />
 
                         {/* District label — Inter, readable weight */}
@@ -196,7 +234,19 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
                                     userSelect: 'none',
                                 }}
                             >
-                                {n.name.toUpperCase()}
+                                {n.name.toUpperCase() === "OUTER RICHMOND" ? (
+                                    <>
+                                        <tspan x={cx} dy="-0.6px">OUTER</tspan>
+                                        <tspan x={cx} dy="1.4px">RICHMOND</tspan>
+                                    </>
+                                ) : n.name.toUpperCase() === "CENTRAL RICHMOND" ? (
+                                    <>
+                                        <tspan x={cx} dy="-0.6px">CENTRAL</tspan>
+                                        <tspan x={cx} dy="1.4px">RICHMOND</tspan>
+                                    </>
+                                ) : (
+                                    n.name.toUpperCase()
+                                )}
                             </text>
                         )}
                     </g>
@@ -205,109 +255,7 @@ export default function SFDistrictOverlay({ showDistricts = true }: { showDistri
 
             {/* Inverse city mask removed: Voronoi tessellation is already perfectly rectangular! */}
 
-            {/* Hover tooltip */}
-            {hovered && (() => {
-                const n = neighborhoods.find(x => x.name === hovered);
-                if (!n) return null;
-                const displayCentroid = n.voronoiCentroid || n.centroid;
-                const [cx, cy] = lngLatToXY(displayCentroid[0], displayCentroid[1]);
-
-                const tooltipW = 28;
-                const tooltipH = n.ethnicities.length > 0 ? 16 : 11;
-                const tx = Math.min(Math.max(cx - tooltipW / 2, 1), VB_W - tooltipW - 1);
-                const ty = cy > 55 ? cy - tooltipH - 2 : cy + 3;
-
-                const dividerY = ty + 5.0;
-                const ethnicY = ty + 6.6;
-
-                return (
-                    <g style={{ pointerEvents: 'none' }} filter="url(#tooltipShadow)">
-                        <rect
-                            x={tx} y={ty}
-                            width={tooltipW} height={tooltipH}
-                            fill="rgba(4,4,16,0.96)"
-                            stroke={n.silenced ? 'rgba(30,30,30,0.8)' : 'rgba(130,100,190,0.7)'}
-                            strokeWidth="0.15"
-                            rx="0.4"
-                        />
-
-                        {/* District name */}
-                        <text
-                            x={tx + tooltipW / 2} y={ty + 2.4}
-                            textAnchor="middle"
-                            style={{
-                                fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                                fontSize: '2.0px',
-                                fontWeight: '700',
-                                fill: n.silenced ? '#888' : '#e8e0ff',
-                                letterSpacing: '0.08px',
-                            }}
-                        >
-                            {n.name.toUpperCase()}
-                        </text>
-
-                        {/* Divider */}
-                        <line
-                            x1={tx + 1} y1={dividerY - 1.2}
-                            x2={tx + tooltipW - 1} y2={dividerY - 1.2}
-                            stroke="rgba(130,100,190,0.3)" strokeWidth="0.1"
-                        />
-
-                        {/* Asian/API % */}
-                        <text
-                            x={tx + tooltipW / 2} y={dividerY + 0.4}
-                            textAnchor="middle"
-                            style={{
-                                fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                                fontSize: '1.75px',
-                                fontWeight: '600',
-                                fill: n.silenced ? '#666' : 'rgba(180,220,255,0.9)',
-                            }}
-                        >
-                            {`Asian / API Population: ${n.asianPct}% of district`}
-                        </text>
-
-                        {/* Divider 2 */}
-                        <line
-                            x1={tx + 1} y1={ethnicY - 0.3}
-                            x2={tx + tooltipW - 1} y2={ethnicY - 0.3}
-                            stroke="rgba(130,100,190,0.2)" strokeWidth="0.1"
-                        />
-
-                        {/* Ethnicities */}
-                        {n.ethnicities.length > 0 && (
-                            <text
-                                x={tx + tooltipW / 2} y={ethnicY + 1.6}
-                                textAnchor="middle"
-                                style={{
-                                    fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                                    fontSize: '1.55px',
-                                    fill: 'rgba(192,184,168,0.65)',
-                                    letterSpacing: '0.04px',
-                                }}
-                            >
-                                {n.ethnicities.join(' · ')}
-                            </text>
-                        )}
-
-                        {/* Negative-space tag for silenced zones */}
-                        {n.silenced && (
-                            <text
-                                x={tx + tooltipW / 2} y={ethnicY + 3.5}
-                                textAnchor="middle"
-                                style={{
-                                    fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
-                                    fontSize: '1.5px',
-                                    fill: 'rgba(100,100,100,0.8)',
-                                    letterSpacing: '0.06px',
-                                }}
-                            >
-                                ◼ NEGATIVE SPACE — LOW INCIDENT REPORTING
-                            </text>
-                        )}
-                    </g>
-                );
-            })()}
+            {/* Hover tooltip removed - now handled by DistrictDetailPanel */}
         </svg>
     );
 }

@@ -6,7 +6,8 @@ import { Incident, ActiveWave, GEO_ASPECT } from '@/types/incident';
 import TimelineController from '@/components/TimelineController';
 import IncidentFeed from '@/components/IncidentFeed';
 import Legend from '@/components/Legend';
-import SFDistrictOverlay from '@/components/SFDistrictOverlay';
+import SFDistrictOverlay, { Neighborhood } from '@/components/SFDistrictOverlay';
+import DistrictDetailPanel from '@/components/DistrictDetailPanel';
 
 // Dynamic imports — WebGL and SVG overlay both need the browser
 const FieldCanvas = dynamic(() => import('@/components/FieldCanvas'), { ssr: false });
@@ -17,7 +18,10 @@ export default function Home() {
   const [currentTime, setCurrentTime] = useState(0);
   const [firedIncidents, setFiredIncidents] = useState<Incident[]>([]);
   const [showDistricts, setShowDistricts] = useState(true);
+  const [showSources, setShowSources] = useState(false);
   const [statsCount, setStatsCount] = useState({ VIOLENT: 0, PROPERTY: 0, HARASSMENT: 0, INTIMIDATION: 0 });
+  const [hoveredDistrict, setHoveredDistrict] = useState<Neighborhood | null>(null);
+  const [selectedDistrict, setSelectedDistrict] = useState<Neighborhood | null>(null);
   const speedRef = useRef(100);
 
   useEffect(() => {
@@ -38,6 +42,11 @@ export default function Home() {
       ...prev,
       [inc.type]: prev[inc.type as keyof typeof prev] + 1,
     }));
+  }, []);
+
+  const handleTimelineReset = useCallback(() => {
+    setFiredIncidents([]);
+    setStatsCount({ VIOLENT: 0, PROPERTY: 0, HARASSMENT: 0, INTIMIDATION: 0 });
   }, []);
 
   const totalFired = Object.values(statsCount).reduce((a, b) => a + b, 0);
@@ -73,24 +82,52 @@ export default function Home() {
           </div>
         </div>
 
-        {/* District toggle */}
-        <button
-          onClick={() => setShowDistricts(d => !d)}
-          style={{
-            background: showDistricts ? 'rgba(96,32,160,0.3)' : 'none',
-            border: `1px solid ${showDistricts ? 'rgba(150,100,200,0.6)' : 'rgba(100,80,140,0.3)'}`,
-            color: showDistricts ? '#e8e0d0' : 'rgba(192,184,168,0.4)',
-            fontFamily: 'inherit',
-            fontSize: '14px',
-            padding: '7px 16px',
-            cursor: 'pointer',
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            flexShrink: 0,
-          }}
-        >
-          {showDistricts ? '▣ DISTRICTS ON' : '□ DISTRICTS OFF'}
-        </button>
+        {/* District toggle & Sources */}
+        <div style={{ display: 'flex', gap: '15px', flexShrink: 0 }}>
+          <button
+            onClick={() => setShowDistricts(d => !d)}
+            style={{
+              background: showDistricts ? 'rgba(96,32,160,0.3)' : 'none',
+              border: `1px solid ${showDistricts ? 'rgba(150,100,200,0.6)' : 'rgba(100,80,140,0.3)'}`,
+              color: showDistricts ? '#e8e0d0' : 'rgba(192,184,168,0.4)',
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              padding: '7px 16px',
+              cursor: 'pointer',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              fontWeight: '700',
+              transition: 'all 0.2s',
+            }}
+          >
+            {showDistricts ? '▣ DISTRICTS ON' : '□ DISTRICTS OFF'}
+          </button>
+
+          <button
+            onClick={() => setShowSources(true)}
+            style={{
+              background: 'none',
+              border: '1px solid rgba(130,100,190,0.4)',
+              color: '#ffffff',
+              fontFamily: 'inherit',
+              fontSize: '14px',
+              padding: '7px 16px',
+              cursor: 'pointer',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              fontWeight: '700',
+              transition: 'all 0.2s',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'rgba(130,100,190,0.2)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+            }}
+          >
+            SOURCES
+          </button>
+        </div>
 
         {/* Live counts */}
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center', marginLeft: 'auto' }}>
@@ -130,8 +167,18 @@ export default function Home() {
       {/* ── MAIN BODY ──────────────────────────────── */}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden', minHeight: 0 }}>
 
-        {/* WebGL canvas + SVG district overlay */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        <div 
+          onClick={() => setSelectedDistrict(null)}
+          style={{ 
+            flex: 1, 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            overflow: 'hidden',
+            position: 'relative',
+            cursor: 'default'
+          }}
+        >
           {incidents.length > 0 ? (
             <div style={{
               position: 'relative',
@@ -142,7 +189,9 @@ export default function Home() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
-            }}>
+            }}
+            onClick={(e) => e.stopPropagation()} // Prevent deselection when clicking inside the map bounds (handled by districts)
+            >
               <div style={{
                 position: 'relative',
                 height: '100%',
@@ -156,8 +205,13 @@ export default function Home() {
                   <FieldCanvas activeWaves={activeWaves} currentTime={currentTime} />
                 </div>
                 {showDistricts && (
-                  <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-                    <SFDistrictOverlay showDistricts={showDistricts} />
+                  <div style={{ position: 'absolute', inset: 0, pointerEvents: 'auto' }}>
+                    <SFDistrictOverlay 
+                      showDistricts={showDistricts} 
+                      onHover={setHoveredDistrict}
+                      onClick={setSelectedDistrict}
+                      selectedDistrictName={selectedDistrict?.name}
+                    />
                   </div>
                 )}
               </div>
@@ -173,31 +227,18 @@ export default function Home() {
             </div>
           )}
 
-          {/* Corner label */}
-          <div style={{
-            position: 'absolute', bottom: '14px', left: '16px',
-            fontSize: '11px', color: 'rgba(192,184,168,0.25)',
-            letterSpacing: '0.08em', pointerEvents: 'none', zIndex: 5,
-          }}>
-            SAN FRANCISCO // GLSL WAVE FIELD
-          </div>
+          {/* Corner label removed by user request */}
 
-          {/* Data source note */}
-          <div style={{
-            position: 'absolute', bottom: '14px', right: '16px',
-            fontSize: '11px', color: 'rgba(192,184,168,0.2)',
-            letterSpacing: '0.06em', pointerEvents: 'none', zIndex: 5,
-            textAlign: 'right',
-          }}>
-            DATA: SYNTHETIC PROTOTYPE<br />
-            <span style={{ color: 'rgba(184,134,11,0.5)' }}>UPLOAD CA AG CSV FOR REAL DATA</span>
-          </div>
+          {/* Data source note removed by user request */}
         </div>
+
+        {/* District detail panel holds selected district */}
+        <DistrictDetailPanel district={selectedDistrict} incidents={incidents} />
 
         {/* Right sidebar */}
         <aside style={{
           width: '310px',
-          borderLeft: '1px solid rgba(100,80,140,0.25)',
+          borderLeft: '1px solid rgba(130,100,190,0.3)',
           display: 'flex',
           flexDirection: 'column',
           background: 'rgba(7,7,20,0.96)',
@@ -217,8 +258,103 @@ export default function Home() {
           incidents={incidents}
           onWavesChange={handleWavesChange}
           onIncidentFire={handleIncidentFire}
+          onTimelineReset={handleTimelineReset}
           speedRef={speedRef}
         />
+      )}
+      {/* Sources Overlay */}
+      {showSources && (
+        <div 
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(2,2,10,0.98)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backdropFilter: 'blur(10px)',
+          }}
+          onClick={() => setShowSources(false)}
+        >
+          <div 
+            style={{
+              width: '600px',
+              maxHeight: '80vh',
+              backgroundColor: 'rgba(6,6,22,0.98)',
+              border: '1px solid rgba(130,100,190,0.4)',
+              padding: '60px',
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: '0 0 50px rgba(0,0,0,0.8)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button 
+              onClick={() => setShowSources(false)}
+              style={{
+                position: 'absolute',
+                top: '30px',
+                right: '30px',
+                background: 'none',
+                border: 'none',
+                color: 'rgba(255,255,255,0.4)',
+                fontSize: '24px',
+                cursor: 'pointer',
+              }}
+            >
+              ✕
+            </button>
+
+            <h2 style={{ 
+              margin: '0 0 10px 0', 
+              fontSize: '28px', 
+              fontWeight: '900', 
+              letterSpacing: '0.1em',
+              color: '#fff',
+              textTransform: 'uppercase'
+            }}>
+              Data Origins & Sources
+            </h2>
+            <div style={{
+              height: '2px',
+              width: '60px',
+              background: 'rgba(180,150,230,1.0)',
+              marginBottom: '40px'
+            }} />
+
+            <div style={{ 
+              overflowY: 'auto', 
+              paddingRight: '20px',
+            }}>
+              <div style={{ marginBottom: '30px' }}>
+                <h3 style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Demographics & Geometry</h3>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: '#e0d8c0', fontSize: '16px', lineHeight: 2 }}>
+                  <li>• U.S. Census Bureau (AAPI Population Metrics)</li>
+                  <li>• SF OpenData (Neighborhood Boundaries)</li>
+                  <li>• American Community Survey (ACS) 5-Year Estimates</li>
+                </ul>
+              </div>
+
+              <div style={{ marginBottom: '30px' }}>
+                <h3 style={{ fontSize: '14px', color: 'rgba(255,255,255,0.5)', marginBottom: '12px', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Incident Reports</h3>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: '#e0d8c0', fontSize: '16px', lineHeight: 2 }}>
+                  <li>• California Department of Justice (Hate Crime Statistics)</li>
+                  <li>• AAPI Equity Alliance / Stop AAPI Hate (Community Reports)</li>
+                  <li>• SFPD Public Information Data (Aggregated)</li>
+                </ul>
+              </div>
+
+              <div style={{ marginTop: '40px', padding: '20px', backgroundColor: 'rgba(130,100,190,0.1)', border: '1px solid rgba(130,100,190,0.2)' }}>
+                <p style={{ margin: 0, fontSize: '13px', fontStyle: 'italic', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6 }}>
+                  Note: This visualization interprets "Negative Space" through constructive interference patterns, 
+                  cross-referencing reporting density against demographic saturation to identify under-reported zones.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

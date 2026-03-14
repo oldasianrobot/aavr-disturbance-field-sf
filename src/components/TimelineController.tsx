@@ -12,6 +12,7 @@ interface TimelineControllerProps {
     incidents: Incident[];
     onWavesChange: (waves: ActiveWave[], currentTime: number) => void;
     onIncidentFire: (incident: Incident) => void;
+    onTimelineReset?: () => void;
     speedRef: React.MutableRefObject<number>;
 }
 
@@ -19,6 +20,7 @@ export default function TimelineController({
     incidents,
     onWavesChange,
     onIncidentFire,
+    onTimelineReset,
     speedRef,
 }: TimelineControllerProps) {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -131,6 +133,7 @@ export default function TimelineController({
 
         // Clear waves when scrubbing
         wavesRef.current = [];
+        if (onTimelineReset) onTimelineReset();
         onWavesChange([], animTimeRef.current);
     };
 
@@ -140,6 +143,7 @@ export default function TimelineController({
             animTimeRef.current = 0;
             incidentCursorRef.current = 0;
             wavesRef.current = [];
+            if (onTimelineReset) onTimelineReset();
             setProgress(0);
         }
         setIsPlaying(p => !p);
@@ -232,7 +236,7 @@ export default function TimelineController({
             {/* Year markers */}
             <div style={{ display: 'flex', justifyContent: 'space-between', paddingLeft: '30px', paddingRight: '34px' }}>
                 {['2019', '2020', '2021', '2022'].map(y => (
-                    <span key={y} style={{ color: 'rgba(192,184,168,0.3)', fontSize: '14px' }}>│{y}</span>
+                    <span key={y} style={{ color: '#ffffff', fontSize: '14px', fontWeight: '500' }}>│{y}</span>
                 ))}
             </div>
         </div>
